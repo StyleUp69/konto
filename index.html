@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8kqtZnLjWT0vmZgTcjwxP//4SVzJj5wXX1s9LxdHaZA='; style-src 'sha256-L4C1IxcbTGVgEmI0Ei00Wk2romWSlldUC5qC2fZ0iRo='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>StyleUp – Konto</title>
+<script>(function () {
+  var d = document.documentElement;
+  try {
+    var raw = location.hash.slice(1) + '&' + location.search.slice(1);
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+    var p = new URLSearchParams(raw);
+    var error = p.get('error_code') || p.get('error');
+    var type = p.get('type');
+    var state = 'neutral';
+    if (error) state = /expired/i.test(error) ? 'expired' : 'invalid';
+    else if (type === 'recovery') state = 'recovery';
+    else if (type === 'signup' || type === 'email' || type === 'invite' || type === 'email_change') state = 'confirmed';
+    d.setAttribute('data-state', state);
+  } catch (e) {
+    d.setAttribute('data-state', 'neutral');
+  }
+})();</script>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --text: #111111; --muted: #5f5f66; --soft: #f4f4f5; --button: #111111; --on-button: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111113; --text: #f2f2f4; --muted: #a4a4ad; --soft: #1d1d21; --button: #f2f2f4; --on-button: #111113; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 56px 16px 64px; text-align: center; }
+  .brand { font-weight: 700; letter-spacing: .02em; color: var(--muted); margin: 0 0 32px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 12px; }
+  p { margin: 0 0 14px; color: var(--muted); }
+  .open { display: block; margin: 28px 0 12px; padding: 15px 20px; border-radius: 999px; background: var(--button); color: var(--on-button); font-weight: 600; text-decoration: none; }
+  .hint { font-size: .875rem; background: var(--soft); border-radius: 12px; padding: 12px 14px; }
+  .msg { display: none; }
+  html:not([data-state]) .msg[data-for="neutral"], html[data-state="neutral"] .msg[data-for="neutral"],
+  html[data-state="confirmed"] .msg[data-for="confirmed"], html[data-state="recovery"] .msg[data-for="recovery"],
+  html[data-state="expired"] .msg[data-for="expired"], html[data-state="invalid"] .msg[data-for="invalid"] { display: block; }
+</style>
+</head>
+<body>
+<main>
+<p class="brand">StyleUp</p>
+<div class="msg" data-for="confirmed">
+<h1>E-Mail-Adresse bestätigt</h1>
+<p>Deine E-Mail-Adresse ist bestätigt. Öffne StyleUp und melde dich mit deiner E-Mail-Adresse und deinem Passwort an.</p>
+</div>
+<div class="msg" data-for="neutral">
+<h1>StyleUp</h1>
+<p>Öffne StyleUp und melde dich mit deiner E-Mail-Adresse und deinem Passwort an.</p>
+</div>
+<div class="msg" data-for="recovery">
+<h1>Bitte in der App öffnen</h1>
+<p>Links zum Zurücksetzen des Passworts funktionieren nur in der StyleUp-App. Fordere in der App unter „Passwort vergessen?“ einen neuen Link an und öffne ihn auf dem Gerät, auf dem StyleUp installiert ist.</p>
+</div>
+<div class="msg" data-for="expired">
+<h1>Link abgelaufen</h1>
+<p>Dieser Link ist abgelaufen oder wurde schon benutzt. Ist deine E-Mail-Adresse bereits bestätigt, melde dich in StyleUp einfach an.</p>
+</div>
+<div class="msg" data-for="invalid">
+<h1>Link ungültig</h1>
+<p>Dieser Link ist ungültig oder unvollständig. Melde dich in StyleUp an oder öffne den Link aus der neuesten E-Mail.</p>
+</div>
+<a class="open" href="wardrobeai://account">StyleUp öffnen</a>
+<p class="hint">Der Button funktioniert auf dem iPhone, auf dem StyleUp (TestFlight) installiert ist. Am Computer: Öffne StyleUp einfach auf deinem iPhone.</p>
+</main>
+</body>
+</html>
